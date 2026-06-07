@@ -1,0 +1,8 @@
+id: example
+title: Example plan
+intent: Describe what you want built or fixed.
+status: draft
+lead_agent: claude
+current_phase: spec
+created_at: ""
+updated_at: ""

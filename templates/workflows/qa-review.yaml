@@ -1,0 +1,38 @@
+# Prebuilt workflow — review / refute an existing diff
+auto_advance: true
+stuck_policy: scrutiny
+scrutiny:
+  agent: claude
+  trigger: on_failure
+
+workflow:
+  entry: qa
+  nodes:
+    - id: qa
+      type: agent
+      title: Adversarial QA
+      role: qa
+      mode: adversarial_qa
+      agent: claude
+      status: pending
+
+    - id: scrutiny
+      type: agent
+      title: Scrutiny recovery
+      role: scrutiny
+      mode: diagnose_failure
+      agent: claude
+      status: pending
+
+    - id: merge
+      type: agent
+      title: Merge readiness
+      role: merge
+      mode: prepare_merge
+      agent: cursor
+      status: pending
+
+  edges:
+    - from: qa
+      to: merge
+      when: always

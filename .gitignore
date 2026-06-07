@@ -1,0 +1,9 @@
+node_modules/
+dist/
+config.json
+*.log
+.DS_Store
+
+# Daemon pidfile + workspace picker (under repoRoot, default: this repo)
+autocode/daemon.json
+autocode/workspace.json

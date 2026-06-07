@@ -1,0 +1,20 @@
+# Prebuilt workflow — planning session only
+auto_advance: false
+stuck_policy: pause
+scrutiny:
+  agent: claude
+  trigger: on_failure
+
+workflow:
+  entry: spec
+  nodes:
+    - id: spec
+      type: agent
+      title: Plan & tasks
+      role: planner
+      mode: plan
+      agent: claude
+      skill: autocode-plan
+      status: pending
+
+  edges: []

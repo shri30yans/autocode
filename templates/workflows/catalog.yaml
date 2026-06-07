@@ -1,0 +1,23 @@
+version: 1
+default: ship-default
+
+workflows:
+  ship-default:
+    title: Ship feature
+    description: Plan → implement loop with shift-left checks, tests, QA, merge (Minions-style)
+    file: ship-default.yaml
+
+  quick-fix:
+    title: Quick fix
+    description: Implement → checks → merge — no spec phase; use when tasks.md already exists
+    file: quick-fix.yaml
+
+  qa-review:
+    title: QA review pass
+    description: Adversarial QA → scrutiny recovery — verify an existing change set
+    file: qa-review.yaml
+
+  plan-only:
+    title: Plan only
+    description: Spec and tasks only — no execution loop until you switch workflow or run phases manually
+    file: plan-only.yaml

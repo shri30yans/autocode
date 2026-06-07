@@ -1,0 +1,85 @@
+# Autocode blueprint — Minions-inspired hybrid workflow
+# Harness roles (harness.json) pick agent+model; `mode` picks instructions.
+
+auto_advance: true
+stuck_policy: scrutiny
+scrutiny:
+  agent: claude
+  trigger: on_failure
+
+workflow:
+  entry: spec
+  nodes:
+    - id: spec
+      type: agent
+      title: Plan & tasks
+      role: planner
+      mode: plan
+      agent: claude
+      skill: autocode-plan
+      status: pending
+
+    - id: ship_loop
+      type: loop
+      title: Build · shift-left · QA
+      max_iterations: 6
+      until: tasks_complete
+      body: [implement, checks, test, qa]
+      status: pending
+
+    - id: implement
+      type: agent
+      title: Implementation
+      role: implement
+      mode: implement_clean
+      agent: cursor
+      status: pending
+
+    - id: checks
+      type: check
+      title: Shift-left verification
+      commands:
+        - cd platform && go test ./...
+      status: pending
+
+    - id: test
+      type: agent
+      title: Tests & coverage
+      role: test
+      mode: write_tests
+      agent: claude
+      status: pending
+
+    - id: qa
+      type: agent
+      title: Adversarial QA
+      role: qa
+      mode: adversarial_qa
+      agent: claude
+      status: pending
+
+    - id: scrutiny
+      type: agent
+      title: Scrutiny recovery
+      role: scrutiny
+      mode: diagnose_failure
+      agent: claude
+      status: pending
+
+    - id: merge
+      type: agent
+      title: Merge readiness
+      role: merge
+      mode: prepare_merge
+      agent: cursor
+      status: pending
+
+  edges:
+    - from: spec
+      to: ship_loop
+    - from: qa
+      to: ship_loop
+      when: tasks_incomplete
+    - from: qa
+      to: merge
+      when: always

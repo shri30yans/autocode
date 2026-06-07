@@ -1,0 +1,40 @@
+version: 1
+id: example-plan
+title: Example plan
+mission: Describe what you want built or fixed.
+status: draft
+agent: claude
+auto_run: true
+created_at: ""
+updated_at: ""
+current_step: plan-research
+steps:
+  - id: plan-research
+    title: Plan & research
+    status: pending
+    mission: Understand the codebase and write a concrete approach.
+    outcome: research.md with scope, files to touch, risks, and ordered tasks.
+    clean_code:
+      - Smallest correct diff
+      - Match existing conventions
+      - No speculative features
+    artifact: research.md
+  - id: implement
+    title: Implement
+    status: pending
+    mission: Execute the plan in research.md exactly.
+    outcome: Working code; tests updated if needed.
+    clean_code:
+      - One path per behavior
+      - Fail loud on missing data
+      - No stubs in reachable code
+    artifact: null
+  - id: verify
+    title: Verify
+    status: pending
+    mission: Run relevant tests and summarize results.
+    outcome: outcome.md with pass/fail and what changed.
+    clean_code:
+      - Report test commands run
+      - List files changed
+    artifact: outcome.md

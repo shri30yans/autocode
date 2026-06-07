@@ -1,0 +1,56 @@
+# Prebuilt workflow — hotfix path (tasks already on disk)
+auto_advance: true
+stuck_policy: scrutiny
+scrutiny:
+  agent: claude
+  trigger: on_failure
+
+workflow:
+  entry: fix_loop
+  nodes:
+    - id: fix_loop
+      type: loop
+      title: Fix · verify
+      max_iterations: 4
+      until: tasks_complete
+      body: [implement, checks]
+      status: pending
+
+    - id: implement
+      type: agent
+      title: Implementation
+      role: implement
+      mode: implement_clean
+      agent: cursor
+      status: pending
+
+    - id: checks
+      type: check
+      title: Shift-left verification
+      commands:
+        - cd platform && go test ./...
+      status: pending
+
+    - id: scrutiny
+      type: agent
+      title: Scrutiny recovery
+      role: scrutiny
+      mode: diagnose_failure
+      agent: claude
+      status: pending
+
+    - id: merge
+      type: agent
+      title: Merge readiness
+      role: merge
+      mode: prepare_merge
+      agent: cursor
+      status: pending
+
+  edges:
+    - from: checks
+      to: fix_loop
+      when: tasks_incomplete
+    - from: checks
+      to: merge
+      when: always
